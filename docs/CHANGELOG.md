@@ -1,3 +1,12 @@
+## CHB-20261221-01 – Élesítési zárás
+
+- PR [#19](https://github.com/ugry65/ahely-chatbot/pull/19), branch head a28dcdba127f959fb51ef096d9f34419b02287c4, squash merge / élesített main d554605bbd3d30619a4eb73b721efcb95ec563ba. CI [50769324615](https://github.com/ugry65/ahely-chatbot/actions/runs/50769324615): 42/42 Playwright teszt sikeres; node --check sikeres. A helyi böngésző nem indult hiányzó Chromium bináris miatt.
+- Deploy [50769466764](https://github.com/ugry65/ahely-chatbot/actions/runs/50769466764) sikeres. Közvetlen HTTP visszaolvasás: éles HTML bájtszinten azonos, SHA-256 4901bade623f95ed92e3ad8d7656bc066dd9bf7420d216b34e445e3015b06a57. Joomla /szakember-kereses interaktív éles próba HTTP 403 automatizált hozzáférés-szűrés miatt nem igazolt; nem kerültük meg a védelmet. Teljes éles UI-ellenőrzés függőben.
+- Drive 00–03 státusz/átadás frissítve és visszaolvasva, 2026-12-21. Automerge nincs engedélyezve; branch protection/required checks admin beállításai és automatikus Drive-szinkron nem igazolt. Nyitott #1/#7/#12 és a történeti létszám/coaching eltérés változatlan.
+- Rollback: d554605b revert külön PR-ben; automatikus HTML deploy és éles ellenőrzés. Ez a záró PR csak dokumentációt érint, új HTML deploy nem szükséges.
+
+---
+
 ## CHB-20261221-01 – Kapacitás és várólistás prioritás
 
 - Dátum/végrehajtó: 2026-12-21 Europe/Budapest; Codex. Kifejezett felhasználói döntés: ID 8 már nem szabad, a megfelelő várólistások között legyen első.
