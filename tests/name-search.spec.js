@@ -23,6 +23,8 @@ test('first letter shows choices; each prefix narrows the list', async ({page}) 
   await expect(page.locator('.card')).toHaveCount(0);
   await page.getByRole('option').click();
   await expect(page.locator('.card h4')).toHaveText('Keul Andrea');
+  await expect(page.locator('.card .cap-wait')).toHaveText('Várólista lehetséges');
+  await expect(page.locator('.card .cap-free')).toHaveCount(0);
   await expect(page.locator('#nameSuggestions')).toBeHidden();
   await expect(input).toHaveValue('');
 });
@@ -86,7 +88,7 @@ test('specialist data and recommendation invariants stay intact', async ({page})
   const data=await page.evaluate(()=>({ids:SP.map(sp=>sp.id),capacity:SZABAD_KAPACITAS,coaching:Object.entries(KATEGORIA_MAP).filter(([key])=>key.includes('coach'))}));
   expect(data.ids).toHaveLength(32);
   for (const id of [23,30,37]) expect(data.ids).not.toContain(id);
-  expect(data.capacity).toEqual([8,9,15,41,50,53,60]);
+  expect(data.capacity).toEqual([9,15,41,50,53,60]);
   expect(data.coaching.length).toBeGreaterThan(0);
   for (const [,ids] of data.coaching) expect(ids).toEqual([9,60]);
 });
@@ -249,4 +251,31 @@ test('guided couples therapy renders exactly the three approved cards', async ({
   const specialists=page.locator('.card').filter({has:page.locator('a[href*="/ai/"]')}).locator('h4');
   await expect(specialists).toHaveCount(3);
   expect((await specialists.allTextContents()).sort()).toEqual(['Dr. Perger Mónika','Mészár Tünde Andrea','Ujszászi Andrea'].sort());
+});
+
+
+test('Andrea is first among eligible waitlisted results even if last in the candidate pool', async ({page}) => {
+  const data = await page.evaluate(() => {
+    const pool = [11,17,22,15,8].map(id=>SP.find(sp=>sp.id===id));
+    const selected = pickToShow(pool).map(sp=>sp.id);
+    const without = pickToShow(pool.filter(sp=>sp.id!==8)).map(sp=>sp.id);
+    return {selected, without, original:pool.map(sp=>sp.id)};
+  });
+  expect(data.selected).toEqual([15,8,11,17]);
+  expect(data.without).toEqual([15,11,17,22]);
+  expect(data.original).toEqual([11,17,22,15,8]);
+});
+
+test('guided recommendation displays Andrea first in the waitlist after available specialists', async ({page}) => {
+  await page.locator('#restartBottom').click();
+  await page.getByRole('button',{name:'Nem, segíts választani!',exact:true}).click();
+  await page.getByRole('button',{name:'Felnőtt (18+)',exact:true}).click();
+  await page.getByRole('button',{name:'Szorongás',exact:true}).click();
+  await page.getByRole('button',{name:'Tovább a kiválasztott témákkal',exact:true}).click();
+  const wait = page.locator('.card').filter({has:page.locator('.cap-wait')});
+  await expect(wait.first().locator('h4')).toHaveText('Keul Andrea');
+  await expect(wait).toHaveCount(3);
+  expect(await page.locator('.card').filter({has:page.locator('.cap-free')}).count()).toBeGreaterThan(0);
+  const groups = await page.locator('.card .cap-badge').evaluateAll(nodes=>nodes.map(el=>el.classList.contains('cap-free')));
+  expect(groups).toEqual([...groups].sort((a,b)=>Number(b)-Number(a)));
 });
