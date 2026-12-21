@@ -1,3 +1,12 @@
+## CHB-20261221-02 – Élesítési zárás
+
+- PR [#21](https://github.com/ugry65/ahely-chatbot/pull/21), branch head 65237eb215033aa05ac3e75005a70527eab3d385, squash merge / élesített main 21f6c571d6885362d046c38654286f018c0f380b. CI [50814670584](https://github.com/ugry65/ahely-chatbot/actions/runs/50814670584): 44/44 Playwright desktop/mobil teszt sikeres; node --check és helyi adat/sorrend-invariánsok sikeresek. Helyi Chromium bináris hiányzik, helyi böngésző nem indult.
+- Deploy [50814890945](https://github.com/ugry65/ahely-chatbot/actions/runs/50814890945): első és második kísérlet SFTP kapcsolódási időtúllépés (255), harmadik sikeres. Közvetlen HTTP visszaolvasás 200: éles HTML bájtszinten azonos, SHA-256 e6f6ec36854df991407ac9f359b9eba154b7ff29abc9c6684f6285c73f07461c, Git blob baed5fe8f5840cbb2040cec259c6c0862ffe1052. Szabad lista [9,15,16,41,50,53,60]. Joomla /szakember-kereses interaktív éles próba HTTP 403 automatizált hozzáférés-szűrés (emberi hitelesítés), nem kerültük meg. Teljes éles UI-ellenőrzés függőben.
+- Drive 00–03 státusz/átadás frissítve és visszaolvasva, 2026-12-21. Automerge és branch protection a repo/branch metaadatai szerint nem engedélyezett, admin protection endpoint 403, ruleset üres; automatikus Drive-szinkron nem igazolt. Nyitott #1/#7/#12 és a történeti létszám/coaching eltérés változatlan.
+- Rollback: 21f6c571d6885362d046c38654286f018c0f380b revert külön PR-ben; automatikus HTML deploy és éles ellenőrzés. Ez a záró PR csak dokumentációt érint, új HTML deploy vagy browser teszt nem szükséges.
+
+---
+
 ## CHB-20261221-02 – Tóth Andrea szabad kapacitása
 
 - Dátum/végrehajtó: 2026-12-21 Europe/Budapest; Codex. Kifejezett felhasználói döntés: ID 16 rendelkezik szabad kapacitással.
