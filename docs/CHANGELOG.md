@@ -1,3 +1,15 @@
+## CHB-20261221-01 – Kapacitás és várólistás prioritás
+
+- Dátum/végrehajtó: 2026-12-21 Europe/Budapest; Codex. Kifejezett felhasználói döntés: ID 8 már nem szabad, a megfelelő várólistások között legyen első.
+- Kiinduló main: 9792ef80a7dd2bc33853fadb5784b594cbd59d9d; éles HTML bájtszinten azonos a main HTML-lel (SHA-256 8ffdd36609696f29d1074b80846e2d237fc5303e282fd3f58efec43036a7991d). Utolsó HTML deploy 43434938226 sikeres; nyitott PR #1/#7/#12 változatlan.
+- Fájlok: ahely_v8.html (SZABAD_KAPACITAS, pickToShow), tests/name-search.spec.js, docs/SPECIALIST_DATA.md, docs/CHANGELOG.md. Szabad lista [9,15,41,50,53,60]; ID 8 jelöltként nem kerül be új kategóriába. A saját kapacitáscsoporton belüli prioritás a kezdeti limit előtt történik; a többi találat relatív sorrendje változatlan.
+- Tesztek: kapacitáslista, névkeresés badge, késői jelölt prioritása/hiánya, teljes vezetett szorongás út és csoportok sorrendje. PR CI desktop/mobil és éles ellenőrzés még szükséges; a tényleges eredmények a PR-ben és kiadás utáni átadásban.
+- Kockázat: a korábbi 31 vs 32 szakember és [9] vs [9,60] coaching eltérés változatlan, külön üzleti döntés szükséges. SP, kategóriák, szűrők, krízis, analitika, PHP és adatbázis nem változik.
+- Kiadás: külön branch, PR, zöld CI, merge, HTML deploy és éles ellenőrzés. Rollback: a kiadási commit revertje, automatikus HTML deploy; visszaállási pont 9792ef80.
+- Drive 00–03 státusz/átadás frissítendő a tényleges CI/deploy eredményeivel.
+
+---
+
 ## CHB-20261113-02 – Párkapcsolati címkék és Mészár Tünde Andrea
 
 - Dátum/végrehajtó: 2026-11-13, Europe/Budapest; Codex. Kifejezett felhasználói döntés alapján.
