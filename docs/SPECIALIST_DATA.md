@@ -1,6 +1,6 @@
 # Szakemberadatok – működés és karbantartás
 
-Utolsó felülvizsgálat: 2026-11-11.
+Utolsó kapacitásfelülvizsgálat: 2026-12-21 (a többi adat eredeti ellenőrzési dátuma 2026-11-11).
 
 ## Hol találhatók az adatok?
 
@@ -8,6 +8,11 @@ Utolsó felülvizsgálat: 2026-11-11.
 - A `SP` JavaScript-tömb egy rekordja egy szakember. Legfontosabb mezők: `id` (Joomla-azonosító), `n` (név), `a` (URL-slug), `r` (titulus), `s` (korosztály), `g` (nem), `t` (szakembertípus), `bio`, `miben`, `img`, `phone`, `prio`; vegyes tevékenységnél `coaching:true`.
 - A profil URL-je programozottan: `https://a-hely.com/ai/<id>-<slug>`. A kép abszolút A-Hely-URL; a képfájl közvetlen címe szükséges, a Joomla `#joomlaImage://...` utótag nem része a kép tényleges URL-jének.
 - A `KATEGORIA_MAP` kategóriákhoz tartozó szakember-ID-k alapján ajánl a vezetett kereső. Az életkori, végzettségi és nem szerinti korlátozásokat nem szabad felülírni. A `SZABAD_KAPACITAS` tömb tartalmazza a jelenleg szabad szakemberek ID-jait; csak tényleges felhasználói információ alapján módosítsuk.
+
+## Kapacitás és ajánlási sorrend (2026-12-21)
+
+- Szabad kapacitás: `[9,15,41,50,53,60]`. A 8-as ID már várólistás; a kártyán „Várólista lehetséges”.
+- A szabad kapacitású találatok után a várólistás megfelelő találatok első helyére kerül a 8-as ID, még a három kezdeti várólistás kártya kiválasztása előtt; ez nem bővíti a szakmai jelöltlistát. Korábbi szabad kapacitású csoporton belüli prioritása is megmarad, ha később újra szabad lesz.
 
 ## Telefonszámok
 
