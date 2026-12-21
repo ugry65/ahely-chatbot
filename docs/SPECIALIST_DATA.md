@@ -11,7 +11,7 @@ Utolsó kapacitásfelülvizsgálat: 2026-12-21 (a többi adat eredeti ellenőrz�
 
 ## Kapacitás és ajánlási sorrend (2026-12-21)
 
-- Szabad kapacitás: `[9,15,41,50,53,60]`. A 8-as ID már várólistás; a kártyán „Várólista lehetséges”.
+- Szabad kapacitás: `[9,15,16,41,50,53,60]`. A 16-os ID (Tóth Andrea) felhasználói jóváhagyással szabad kapacitású. A 8-as ID már várólistás; a kártyán „Várólista lehetséges”.
 - A szabad kapacitású találatok után a várólistás megfelelő találatok első helyére kerül a 8-as ID, még a három kezdeti várólistás kártya kiválasztása előtt; ez nem bővíti a szakmai jelöltlistát. Korábbi szabad kapacitású csoporton belüli prioritása is megmarad, ha később újra szabad lesz.
 
 ## Telefonszámok

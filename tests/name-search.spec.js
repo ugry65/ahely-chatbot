@@ -88,7 +88,7 @@ test('specialist data and recommendation invariants stay intact', async ({page})
   const data=await page.evaluate(()=>({ids:SP.map(sp=>sp.id),capacity:SZABAD_KAPACITAS,coaching:Object.entries(KATEGORIA_MAP).filter(([key])=>key.includes('coach'))}));
   expect(data.ids).toHaveLength(32);
   for (const id of [23,30,37]) expect(data.ids).not.toContain(id);
-  expect(data.capacity).toEqual([9,15,41,50,53,60]);
+  expect(data.capacity).toEqual([9,15,16,41,50,53,60]);
   expect(data.coaching.length).toBeGreaterThan(0);
   for (const [,ids] of data.coaching) expect(ids).toEqual([9,60]);
 });
@@ -278,4 +278,22 @@ test('guided recommendation displays Andrea first in the waitlist after availabl
   expect(await page.locator('.card').filter({has:page.locator('.cap-free')}).count()).toBeGreaterThan(0);
   const groups = await page.locator('.card .cap-badge').evaluateAll(nodes=>nodes.map(el=>el.classList.contains('cap-free')));
   expect(groups).toEqual([...groups].sort((a,b)=>Number(b)-Number(a)));
+});
+
+
+test('Toth Andrea is available by name and in her existing specialty', async ({page}) => {
+  await page.locator('#inp').fill('toth andrea');
+  await page.getByRole('option').filter({hasText:'Tóth Andrea'}).click();
+  const card=page.locator('.card');
+  await expect(card.locator('h4')).toHaveText('Tóth Andrea');
+  await expect(card.locator('.cap-free')).toHaveText('Szabad kapacitással rendelkezik');
+  await expect(card.locator('.cap-wait')).toHaveCount(0);
+  await page.locator('#restartBottom').click();
+  await page.getByRole('button',{name:'Nem, segíts választani!',exact:true}).click();
+  await page.getByRole('button',{name:'Felnőtt (18+)',exact:true}).click();
+  await page.getByRole('button',{name:'Szexuálpszichológia',exact:true}).click();
+  await page.getByRole('button',{name:'Tovább a kiválasztott témákkal',exact:true}).click();
+  const guided = page.locator('.card').filter({has:page.getByRole('heading',{name:'Tóth Andrea',exact:true})});
+  await expect(guided.locator('.cap-free')).toHaveText('Szabad kapacitással rendelkezik');
+  await expect(guided.locator('.cap-wait')).toHaveCount(0);
 });

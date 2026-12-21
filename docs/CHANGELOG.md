@@ -1,3 +1,15 @@
+## CHB-20261221-02 – Tóth Andrea szabad kapacitása
+
+- Dátum/végrehajtó: 2026-12-21 Europe/Budapest; Codex. Kifejezett felhasználói döntés: ID 16 rendelkezik szabad kapacitással.
+- Kiinduló main: c8f7db94e810ed84f09675a449a5b5565ffdaadf; éles HTML HTTP 200, Git blob SHA 25b813836001258fc34426270744a66f761788a8 egyezik a GitHub main HTML-lel; SHA-256 4901bade623f95ed92e3ad8d7656bc066dd9bf7420d216b34e445e3015b06a57. Utolsó deploy 50769466764 sikeres; nyitott PR #1/#7/#12 változatlan.
+- Fájlok: ahely_v8.html (kizárólag SZABAD_KAPACITAS), tests/name-search.spec.js, docs/SPECIALIST_DATA.md, docs/CHANGELOG.md. Új lista [9,15,16,41,50,53,60]. A kompetenciák, szakemberrekordok, sorrendlogika és Keul Andrea várólista-prioritása változatlan.
+- Tesztek: pontos kapacitáslista, névkeresés és vezetett Szexuálpszichológia szabad badge, valamint teljes meglévő desktop/mobil regresszió. CI és deploy eredmény a záró bejegyzésben.
+- Adatbiztonság: PHP/SQLite, analitika, krízis- és coaching logika változatlan. A korábbi 32 vs 31 szakember és [9,60] vs [9] coaching eltérés külön döntés nélkül változatlan.
+- Kiadás: külön PR, sikeres CI, squash merge, automatikus HTML deploy, éles visszaolvasás és lehetőség szerinti UI-próba. Rollback: squash commit revert külön PR-ben, automatikus HTML deploy; visszaállási pont c8f7db94e810ed84f09675a449a5b5565ffdaadf.
+- Drive 00–03 státusz/átadás frissítendő a tényleges kiadási eredményekkel. A main metaadatai szerint a branch protection és automerge nem engedélyezett, ezért manuális CI-kapu; admin endpoint 403, ruleset lista üres.
+
+---
+
 ## CHB-20261221-01 – Élesítési zárás
 
 - PR [#19](https://github.com/ugry65/ahely-chatbot/pull/19), branch head a28dcdba127f959fb51ef096d9f34419b02287c4, squash merge / élesített main d554605bbd3d30619a4eb73b721efcb95ec563ba. CI [50769324615](https://github.com/ugry65/ahely-chatbot/actions/runs/50769324615): 42/42 Playwright teszt sikeres; node --check sikeres. A helyi böngésző nem indult hiányzó Chromium bináris miatt.
